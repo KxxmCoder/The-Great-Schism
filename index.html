@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The World's Most Beautiful &amp; Comprehensive Interactive Website on the Great Schism of 1054 — The Eternal Split Between Catholic &amp; Orthodox Christianity">
+    <title>Schism 1054 • The Eternal Divide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;500&amp;display=swap');
+        
+        :root {
+            --gold: #f5c242;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #1a0f00 0%, #3a1f0a 100%);
+            position: relative;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(245, 194, 66, 0.15) 0%, transparent 70%),
+                        radial-gradient(circle at 70% 50%, rgba(185, 28, 28, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            animation: pulse 8s infinite ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        .split-line {
+            position: relative;
+        }
+        
+        .split-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 4px;
+            height: 120%;
+            background: linear-gradient(to bottom, transparent, #f5c242, #b91c1c, transparent);
+            box-shadow: 0 0 30px #f5c242;
+            animation: flame 3s infinite alternate;
+        }
+        
+        @keyframes flame {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.8); }
+        }
+        
+        .timeline-dot {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .card-hover:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 25px 50px -12px rgb(245 194 66);
+        }
+        
+        .byz-gold {
+            color: #f5c242;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #f5c242, #b91c1c);
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body class="bg-[#1a0f00] text-amber-100 overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="bg-[#140c00] border-b border-[#f5c242]/30 sticky top-0 z-50 backdrop-blur-lg">
+        <div class="max-w-screen-2xl mx-auto px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-[#f5c242] to-[#b91c1c] rounded-2xl flex items-center justify-center text-white text-3xl shadow-lg">☨</div>
+                <h1 class="heading-font text-3xl tracking-tighter">SCHISM <span class="byz-gold">1054</span></h1>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-x-10 text-sm uppercase tracking-widest font-medium">
+                <a onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})" class="hover:text-[#f5c242] cursor-pointer">HOME</a>
+                <a onclick="document.getElementById('history').scrollIntoView({behavior:'smooth'})" class="hover:text-[#f5c242] cursor-pointer">HISTORY</a>
+                <a onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})" class="hover:text-[#f5c242] cursor-pointer">TIMELINE</a>
+                <a onclick="document.getElementById('hottest').scrollIntoView({behavior:'smooth'})" class="hover:text-[#f5c242] cursor-pointer font-bold text-[#f5c242]">HOTTEST TOPIC</a>
+                <a onclick="document.getElementById('perspectives').scrollIntoView({behavior:'smooth'})" class="hover:text-[#f5c242] cursor-pointer">PERSPECTIVES</a>
+                <a onclick="document.getElementById('legacy').scrollIntoView({behavior:'smooth'})" class="hover:text-[#f5c242] cursor-pointer">LEGACY</a>
+                <a onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})" class="hover:text-[#f5c242] cursor-pointer">TEST YOUR KNOWLEDGE</a>
+            </div>
+            
+            <div class="flex items-center gap-x-4">
+                <button onclick="window.print()" 
+                        class="flex items-center gap-x-2 px-6 py-3 bg-[#f5c242] hover:bg-amber-300 text-[#1a0f00] font-bold rounded-3xl text-sm uppercase tracking-widest shadow-xl">
+                    <i class="fa-solid fa-print"></i>
+                    <span>PRINT TO PDF</span>
+                </button>
+                
+                <button onclick="toggleMobileMenu()" 
+                        class="md:hidden w-12 h-12 flex items-center justify-center text-3xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#140c00] border-t border-[#f5c242]/30 px-8 py-6 flex flex-col gap-y-6 text-center text-lg">
+            <a onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" class="py-2">HOME</a>
+            <a onclick="document.getElementById('history').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" class="py-2">HISTORY</a>
+            <a onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" class="py-2">TIMELINE</a>
+            <a onclick="document.getElementById('hottest').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" class="py-2 font-bold text-[#f5c242]">HOTTEST TOPIC: THE SPLIT</a>
+            <a onclick="document.getElementById('perspectives').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" class="py-2">PERSPECTIVES</a>
+            <a onclick="document.getElementById('legacy').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" class="py-2">LEGACY</a>
+            <a onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'});toggleMobileMenu()" class="py-2">QUIZ</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center relative">
+        <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-2 gap-12 items-center h-full">
+            <!-- Left: Orthodox -->
+            <div class="text-center md:text-right space-y-8">
+                <div class="inline-flex items-center gap-x-4 bg-white/10 backdrop-blur-md px-8 py-4 rounded-3xl border border-[#f5c242]/30">
+                    <i class="fa-solid fa-dove text-4xl text-sky-300"></i>
+                    <h2 class="heading-font text-6xl md:text-7xl">EASTERN ORTHODOX</h2>
+                </div>
+                <p class="max-w-md md:ml-auto text-2xl leading-tight opacity-90">The ancient faith of Constantinople, unchanged since the Apostles.</p>
+                <div class="flex justify-center md:justify-end">
+                    <div class="text-[#f5c242] text-6xl">☨</div>
+                </div>
+            </div>
+            
+            <!-- SPLIT -->
+            <div class="hidden md:flex flex-col items-center justify-center h-96">
+                <div class="split-line w-2 h-full bg-gradient-to-b from-sky-300 via-[#f5c242] to-[#b91c1c] rounded-full flex items-center justify-center relative">
+                    <div class="absolute -top-8 text-8xl rotate-12">🔥</div>
+                    <div class="bg-[#1a0f00] text-white text-4xl font-bold px-10 py-6 rounded-3xl shadow-2xl heading-font z-10 tracking-widest">1054</div>
+                    <div class="absolute -bottom-8 text-8xl -rotate-12">⚡</div>
+                </div>
+                <p class="mt-12 text-center uppercase text-sm tracking-[4px] font-bold">THE GREAT SCHISM</p>
+            </div>
+            
+            <!-- Right: Catholic -->
+            <div class="text-center md:text-left space-y-8">
+                <div class="inline-flex items-center gap-x-4 bg-white/10 backdrop-blur-md px-8 py-4 rounded-3xl border border-[#b91c1c]/30">
+                    <h2 class="heading-font text-6xl md:text-7xl">ROMAN CATHOLIC</h2>
+                    <i class="fa-solid fa-cross text-4xl text-red-500"></i>
+                </div>
+                <p class="max-w-md text-2xl leading-tight opacity-90">The universal Church guided by the successor of Saint Peter.</p>
+                <div class="flex justify-center md:justify-start">
+                    <div class="text-[#b91c1c] text-6xl">✝</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center">
+            <p class="text-xs uppercase tracking-widest mb-3">Scroll to begin the journey</p>
+            <i onclick="document.getElementById('history').scrollIntoView({behavior:'smooth'})" class="fa-solid fa-chevron-down text-4xl animate-bounce cursor-pointer"></i>
+        </div>
+        
+        <div class="absolute top-12 right-12 text-xs max-w-[180px] bg-black/40 backdrop-blur p-4 rounded-2xl border border-[#f5c242]/30 hidden lg:block">
+            <span class="byz-gold">WORLD'S MOST BEAUTIFUL</span><br>
+            Interactive experience of the split that still defines 2 billion Christians today.
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section id="history" class="max-w-screen-2xl mx-auto px-8 py-24">
+        <div class="text-center mb-16">
+            <span class="px-6 py-2 bg-[#f5c242]/10 text-[#f5c242] text-sm font-bold rounded-3xl">1054 • THE DAY CHRISTIANITY BROKE IN TWO</span>
+            <h2 class="heading-font text-6xl mt-6">Everything You Need to Know About<br>The Great Schism</h2>
+            <p class="mt-6 max-w-2xl mx-auto text-lg opacity-75">A dramatic, centuries-long rupture that divided the Church of Jesus Christ into the Roman Catholic West and the Eastern Orthodox East. This is the full, unfiltered story — with special fire on the hottest topic of all: the Catholic–Orthodox split.</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-[#251a0f] p-8 rounded-3xl card-hover">
+                <i class="fa-solid fa-landmark text-5xl byz-gold mb-6"></i>
+                <h3 class="text-2xl font-semibold">What Was It?</h3>
+                <p class="mt-4 text-lg leading-relaxed">The formal break between the Western (Latin) and Eastern (Greek) branches of Christianity. Mutual excommunications in 1054 sealed a centuries-old drift. Today, 1.4 billion Catholics and 220+ million Orthodox still live on opposite sides of this divide.</p>
+            </div>
+            <div class="bg-[#251a0f] p-8 rounded-3xl card-hover">
+                <i class="fa-solid fa-scale-balanced text-5xl byz-gold mb-6"></i>
+                <h3 class="text-2xl font-semibold">Not One Day — Centuries in the Making</h3>
+                <p class="mt-4 text-lg leading-relaxed">The Roman Empire split in 395 AD. Language diverged (Latin vs Greek). Politics, culture, and theology slowly pulled the two halves apart. 1054 was the visible explosion, not the spark.</p>
+            </div>
+            <div class="bg-[#251a0f] p-8 rounded-3xl card-hover">
+                <i class="fa-solid fa-book-open text-5xl byz-gold mb-6"></i>
+                <h3 class="text-2xl font-semibold">The Western Schism (Bonus Chapter)</h3>
+                <p class="mt-4 text-lg leading-relaxed">1378–1417: A completely separate crisis inside the Catholic Church with three rival popes. Also called the "Great Schism" by some historians — but the 1054 East-West split is THE Great Schism.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE TIMELINE -->
+    <section id="timeline" class="bg-[#140c00] py-24">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="heading-font text-5xl text-center mb-12">The Road to Rupture — Interactive Timeline</h2>
+            
+            <div class="relative">
+                <div class="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-[#f5c242] to-transparent hidden md:block"></div>
+                
+                <div class="space-y-16 md:space-y-0 relative" id="timelineContainer">
+                    <!-- JS will populate this -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOTTEST TOPIC: THE CATHOLIC-ORTHODOX SPLIT -->
+    <section id="hottest" class="max-w-screen-2xl mx-auto px-8 py-24 bg-gradient-to-b from-[#1a0f00] to-[#251a0f]">
+        <div class="text-center mb-16">
+            <span class="text-[#b91c1c] uppercase font-bold text-2xl flex items-center justify-center gap-3">
+                🔥 <span>HOTTEST TOPIC</span> 🔥
+            </span>
+            <h2 class="heading-font text-6xl mt-3">The Catholic–Orthodox Split</h2>
+            <p class="mt-4 text-xl max-w-xl mx-auto">The heart of the entire Schism. Here is where East and West collided — and still disagree today.</p>
+        </div>
+        
+        <!-- Split Comparison -->
+        <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <!-- Orthodox Side -->
+            <div class="bg-[#1a0f00] border border-sky-300/30 rounded-3xl p-10">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="heading-font text-4xl text-sky-200">EASTERN ORTHODOX</h3>
+                    <i class="fa-solid fa-dove text-6xl text-sky-300"></i>
+                </div>
+                <div class="space-y-8">
+                    <div>
+                        <h4 class="uppercase text-xs tracking-widest mb-2">Papal Authority</h4>
+                        <p class="text-xl">Pope is “first among equals” — honored but has no universal jurisdiction. Each autocephalous Church is independent.</p>
+                    </div>
+                    <div>
+                        <h4 class="uppercase text-xs tracking-widest mb-2">Filioque</h4>
+                        <p class="text-xl">Rejected. The Holy Spirit proceeds from the Father alone. Adding “and the Son” was an unauthorized change to the Creed.</p>
+                    </div>
+                    <div>
+                        <h4 class="uppercase text-xs tracking-widest mb-2">Liturgy &amp; Practice</h4>
+                        <p class="text-xl">Leavened bread • Priests may marry • Icons are windows to heaven • Divine Liturgy in local languages.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Catholic Side -->
+            <div class="bg-[#1a0f00] border border-red-500/30 rounded-3xl p-10">
+                <div class="flex justify-between items-center mb-8">
+                    <i class="fa-solid fa-cross text-6xl text-red-500"></i>
+                    <h3 class="heading-font text-4xl text-red-200">ROMAN CATHOLIC</h3>
+                </div>
+                <div class="space-y-8">
+                    <div>
+                        <h4 class="uppercase text-xs tracking-widest mb-2">Papal Authority</h4>
+                        <p class="text-xl">The Pope is the Vicar of Christ with supreme, universal jurisdiction over the entire Church. Infallible in defined matters of faith and morals.</p>
+                    </div>
+                    <div>
+                        <h4 class="uppercase text-xs tracking-widest mb-2">Filioque</h4>
+                        <p class="text-xl">Accepted. The Holy Spirit proceeds from the Father <span class="italic">and the Son</span>. Clarifies the Trinity and was approved by multiple councils.</p>
+                    </div>
+                    <div>
+                        <h4 class="uppercase text-xs tracking-widest mb-2">Liturgy &amp; Practice</h4>
+                        <p class="text-xl">Unleavened bread • Clerical celibacy in Latin Rite • Statues allowed • Latin (and now vernacular) Mass.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-16 max-w-2xl mx-auto">
+            <p class="text-2xl font-light italic">“The two lungs of the Church must breathe together again.” — St. John Paul II</p>
+            <p class="mt-8 text-sm opacity-60">These differences were not just academic — they were political, cultural, and deeply theological. The 1054 excommunications were the final act of a thousand-year divorce.</p>
+        </div>
+    </section>
+
+    <!-- FULL CAUSES &amp; 1054 EVENT -->
+    <section class="max-w-screen-2xl mx-auto px-8 py-24">
+        <h2 class="heading-font text-5xl text-center mb-16">What Actually Happened in 1054?</h2>
+        
+        <div class="grid md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-7 space-y-8">
+                <div class="flex gap-6">
+                    <div class="text-7xl text-[#f5c242]">1</div>
+                    <div>
+                        <h4 class="text-3xl">Political &amp; Cultural Drift</h4>
+                        <p class="text-lg mt-3">After the fall of Rome (476), the East remained the wealthy, sophisticated Byzantine Empire. The West struggled under barbarian kingdoms. Greek vs Latin became two different worlds.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6">
+                    <div class="text-7xl text-[#f5c242]">2</div>
+                    <div>
+                        <h4 class="text-3xl">The Filioque Controversy</h4>
+                        <p class="text-lg mt-3">The West added “and the Son” to the Nicene Creed. The East called this heresy and an illegal alteration. It became the single biggest theological flashpoint.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6">
+                    <div class="text-7xl text-[#f5c242]">3</div>
+                    <div>
+                        <h4 class="text-3xl">Papal Supremacy vs Primacy of Honor</h4>
+                        <p class="text-lg mt-3">Rome claimed universal power. Constantinople saw the Pope as first among equals. Power struggle = inevitable explosion.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6">
+                    <div class="text-7xl text-[#b91c1c]">JULY 16, 1054</div>
+                    <div class="flex-1">
+                        <h4 class="text-3xl">The Dramatic Moment in Hagia Sophia</h4>
+                        <p class="text-lg mt-3">Cardinal Humbert (Papal legate) storms into the cathedral during liturgy and slams a bull of excommunication onto the altar. Patriarch Michael Cerularius immediately calls a synod and excommunicates the legates back. Christianity is officially split.</p>
+                        <p class="text-xs mt-6 opacity-60">Note: The excommunications were later lifted in 1965 by Pope Paul VI and Patriarch Athenagoras I — but the divide remains.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-5 bg-[#251a0f] rounded-3xl p-10 text-center">
+                <div class="text-8xl mb-8">☨ ✝</div>
+                <p class="text-2xl font-light">“We are not two Churches. We are one Church that has been tragically divided for nearly a thousand years.”</p>
+                <p class="text-[#f5c242] mt-8 text-sm">— Ecumenical Patriarch Bartholomew</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSPECTIVES -->
+    <section id="perspectives" class="bg-[#140c00] py-24">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="heading-font text-5xl text-center mb-12">Two Sides of the Same Ancient Faith</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="p-8 border border-sky-300/20 rounded-3xl">
+                    <h3 class="text-sky-300 text-4xl mb-6">Orthodox View</h3>
+                    <ul class="space-y-6 text-lg">
+                        <li class="flex gap-4"><span class="text-3xl">📜</span> The Church is conciliar — decisions by consensus of bishops, not one man.</li>
+                        <li class="flex gap-4"><span class="text-3xl">🛡️</span> Rome changed the Creed without an Ecumenical Council — a grave sin.</li>
+                        <li class="flex gap-4"><span class="text-3xl">🏛️</span> Constantinople was the “New Rome” — equal, if not superior in the East.</li>
+                    </ul>
+                </div>
+                <div class="p-8 border border-red-500/20 rounded-3xl">
+                    <h3 class="text-red-400 text-4xl mb-6">Catholic View</h3>
+                    <ul class="space-y-6 text-lg">
+                        <li class="flex gap-4"><span class="text-3xl">⛪</span> Jesus gave Peter the keys. The Pope is the visible head of the universal Church.</li>
+                        <li class="flex gap-4"><span class="text-3xl">🔥</span> The Filioque is a legitimate development of doctrine, approved by the Church.</li>
+                        <li class="flex gap-4"><span class="text-3xl">🌍</span> The Bishop of Rome has always held primacy — Constantinople was never equal.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEGACY -->
+    <section id="legacy" class="max-w-screen-2xl mx-auto px-8 py-24">
+        <h2 class="heading-font text-5xl text-center mb-12">The Living Legacy — 970 Years Later</h2>
+        <div class="grid md:grid-cols-3 gap-8 text-center">
+            <div>
+                <div class="text-6xl mb-4">1.4 BILLION</div>
+                <p class="text-2xl">Catholics worldwide</p>
+                <p class="text-[#f5c242] text-sm mt-2">Still led from Rome</p>
+            </div>
+            <div>
+                <div class="text-6xl mb-4">220+ MILLION</div>
+                <p class="text-2xl">Eastern Orthodox Christians</p>
+                <p class="text-[#f5c242] text-sm mt-2">15 autocephalous Churches</p>
+            </div>
+            <div>
+                <div class="text-6xl mb-4">1965</div>
+                <p class="text-2xl">Excommunications lifted</p>
+                <p class="text-[#f5c242] text-sm mt-2">But full unity still a dream</p>
+            </div>
+        </div>
+        <p class="text-center max-w-2xl mx-auto mt-16 text-xl">Ecumenical dialogues continue. Popes have visited Constantinople. Yet the theological and jurisdictional differences remain. The Schism is not ancient history — it is the living reality of Christianity today.</p>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="bg-[#251a0f] py-24">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <h2 class="heading-font text-5xl text-center mb-12">Test Your Knowledge of the Great Schism</h2>
+            <div id="quizContainer" class="max-w-2xl mx-auto bg-[#1a0f00] rounded-3xl p-10 shadow-2xl">
+                <!-- JS injected quiz -->
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="max-w-screen-2xl mx-auto px-8 py-24">
+        <h2 class="heading-font text-5xl text-center mb-12">Visual Journey</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="aspect-video bg-cover rounded-3xl shadow-xl overflow-hidden relative group" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_Interior_2023.jpg/1280px-Hagia_Sophia_Interior_2023.jpg')">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                    <p class="text-white font-medium">Hagia Sophia — site of the 1054 excommunication</p>
+                </div>
+            </div>
+            <div class="aspect-video bg-cover rounded-3xl shadow-xl overflow-hidden relative group" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Pope_Leo_IX.jpg/800px-Pope_Leo_IX.jpg')">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                    <p class="text-white font-medium">Pope Leo IX — the Western protagonist</p>
+                </div>
+            </div>
+            <div class="aspect-video bg-cover rounded-3xl shadow-xl overflow-hidden relative group" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Michael_Cerularius.jpg/800px-Michael_Cerularius.jpg')">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                    <p class="text-white font-medium">Patriarch Michael Cerularius — Eastern counterpart</p>
+                </div>
+            </div>
+            <div class="aspect-video bg-cover rounded-3xl shadow-xl overflow-hidden relative group" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Great_Schism_1054.jpg/1280px-Great_Schism_1054.jpg')">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                    <p class="text-white font-medium">Artistic depiction of the mutual anathemas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-12 text-center text-xs tracking-widest opacity-60">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            Built as the world’s most beautiful single-file website on the Great Schism • Perfect for GitHub • Print to PDF and upload your masterpiece.<br>
+            Made with passion by Grok for KAWIIN GEORGE • April 2026
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind initialization
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {
+                                colors: {
+                                    'byz-gold': '#f5c242'
+                                }
+                            }
+                        }
+                    }
+                },
+                theme(userConfig = {}) {
+                    return {
+                        ...this.defaultTheme(),
+                        ...userConfig,
+                    }
+                },
+                defaultTheme() {
+                    return {
+                        extend: {},
+                    }
+                },
+            }
+        }
+        
+        // Populate interactive timeline
+        function createTimeline() {
+            const events = [
+                {
+                    year: "395",
+                    title: "Roman Empire splits permanently",
+                    desc: "East (Byzantine) and West drift culturally and politically."
+                },
+                {
+                    year: "800",
+                    title: "Charlemagne crowned Holy Roman Emperor",
+                    desc: "The East sees this as a threat to their imperial claim."
+                },
+                {
+                    year: "1054",
+                    title: "July 16 — Mutual Excommunication",
+                    desc: "Humbert vs Cerularius in Hagia Sophia. The official break."
+                },
+                {
+                    year: "1204",
+                    title: "Fourth Crusade sacks Constantinople",
+                    desc: "Catholic crusaders loot the Orthodox capital — the wound deepens."
+                },
+                {
+                    year: "1439",
+                    title: "Council of Florence — failed reunion",
+                    desc: "Temporary agreement, but rejected by Orthodox faithful."
+                },
+                {
+                    year: "1965",
+                    title: "Excommunications officially lifted",
+                    desc: "Pope Paul VI &amp; Patriarch Athenagoras begin modern dialogue."
+                }
+            ]
+            
+            const container = document.getElementById('timelineContainer')
+            container.innerHTML = ''
+            
+            events.forEach((event, index) => {
+                const div = document.createElement('div')
+                div.className = `flex flex-col md:flex-row gap-8 items-start md:items-center ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`
+                div.innerHTML = `
+                    <div class="md:w-28 flex-shrink-0 text-right md:text-right">
+                        <div class="text-5xl font-bold byz-gold">${event.year}</div>
+                    </div>
+                    <div class="flex-1 bg-[#251a0f] rounded-3xl p-8 card-hover">
+                        <h4 class="text-2xl font-semibold">${event.title}</h4>
+                        <p class="mt-4 opacity-90">${event.desc}</p>
+                    </div>
+                    <div class="hidden md:block w-6 h-6 rounded-full border-4 border-[#f5c242] bg-[#1a0f00] flex-shrink-0 timeline-dot"></div>
+                `
+                container.appendChild(div)
+            })
+        }
+        
+        // Simple Quiz
+        function createQuiz() {
+            const questions = [
+                {
+                    q: "What was the main theological dispute called?",
+                    a: ["Filioque", "Transubstantiation", "Iconoclasm", "Arianism"],
+                    correct: 0
+                },
+                {
+                    q: "Who placed the bull of excommunication in Hagia Sophia?",
+                    a: ["Patriarch Michael Cerularius", "Cardinal Humbert", "Pope Leo IX", "Emperor Constantine IX"],
+                    correct: 1
+                },
+                {
+                    q: "Which side accepted the Filioque clause?",
+                    a: ["Eastern Orthodox", "Roman Catholic", "Both", "Neither"],
+                    correct: 1
+                },
+                {
+                    q: "In what year were the mutual excommunications officially lifted?",
+                    a: ["1054", "1204", "1965", "1439"],
+                    correct: 2
+                },
+                {
+                    q: "The Orthodox view the Pope as...",
+                    a: ["Infallible supreme head", "First among equals", "Heretic", "Irrelevant"],
+                    correct: 1
+                }
+            ]
+            
+            let current = 0
+            let score = 0
+            
+            const container = document.getElementById('quizContainer')
+            
+            function renderQuestion() {
+                const q = questions[current]
+                let html = `
+                <div class="text-center mb-8">
+                    <span class="text-[#f5c242]">${current + 1} / ${questions.length}</span>
+                    <h3 class="text-3xl mt-4">${q.q}</h3>
+                </div>
+                <div class="grid gap-4">`
+                
+                q.a.forEach((answer, i) => {
+                    html += `<button onclick="answerQuiz(${i})" class="block w-full text-left px-8 py-6 bg-[#1a0f00] hover:bg-[#f5c242] hover:text-[#1a0f00] rounded-3xl text-xl font-medium">${answer}</button>`
+                })
+                
+                html += `</div>`
+                container.innerHTML = html
+            }
+            
+            window.answerQuiz = function(choice) {
+                if (choice === questions[current].correct) score++
+                current++
+                
+                if (current < questions.length) {
+                    renderQuestion()
+                } else {
+                    container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="text-7xl mb-6">${score >= 4 ? '🎉' : '📖'}</div>
+                        <h3 class="text-4xl">You scored <span class="byz-gold">${score}</span> / 5</h3>
+                        <p class="mt-6 text-xl">The Great Schism is still being studied — and healed — today.</p>
+                        <button onclick="location.reload()" class="mt-10 px-10 py-5 bg-[#f5c242] text-[#1a0f00] font-bold rounded-3xl text-lg">Restart the Journey</button>
+                    </div>`
+                }
+            }
+            
+            renderQuestion()
+        }
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            menu.classList.toggle('hidden')
+        }
+        
+        // Main initialization
+        window.onload = function() {
+            initializeTailwind()
+            createTimeline()
+            createQuiz()
+            
+            console.log('%c✅ The world’s most beautiful Great Schism website is now LIVE!', 'background:#f5c242;color:#1a0f00;font-size:18px;font-weight:bold;padding:4px 8px;border-radius:4px')
+            console.log('Copy this entire file into index.html and open in VS Code — ready for your GitHub PDF upload!')
+        }
+    </script>
+</body>
+</html>
